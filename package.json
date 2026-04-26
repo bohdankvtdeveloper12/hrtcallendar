@@ -1,0 +1,33 @@
+{
+  "name": "hrt-calendar-api-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "prisma generate",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:push": "dotenv -e .dev.vars -- prisma db push",
+    "db:studio": "dotenv -e .dev.vars -- prisma studio",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@prisma/adapter-neon": "^6.8.2",
+    "@prisma/client": "^6.8.2",
+    "bcryptjs": "^3.0.2",
+    "hono": "^4.7.4",
+    "jose": "^6.0.10",
+    "zod": "^3.25.2"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250410.0",
+    "dotenv-cli": "^8.0.0",
+    "prisma": "^6.8.2",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4",
+    "wrangler": "^4.12.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
